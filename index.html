@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sorry 💖</title>
+<style>
+body{margin:0;font-family:system-ui;background:linear-gradient(135deg,#ffd6e8,#fff7fb);overflow:hidden}
+.bg span{position:fixed;font-size:22px;animation:f 8s linear infinite;opacity:.7}
+@keyframes f{from{transform:translateY(110vh)}to{transform:translateY(-10vh)}}
+.card{max-width:500px;margin:6vh auto;background:#ffffffd9;padding:24px;border-radius:22px;text-align:center;box-shadow:0 10px 30px #0002}
+button{padding:12px 24px;border:0;border-radius:999px;margin:10px;font-size:18px;cursor:pointer;transition:.3s}
+#yes{background:#ff5d9e;color:#fff}#no{background:#8fd0ff}
+#toast{height:30px;color:#d63384;font-weight:bold}
+</style></head><body>
+<div class="bg"></div>
+<div class="card">
+<h2 id=q>🥺 Pommi ipolu Chood aa? 💖</h2>
+<div id=c>❤️ Heartfelt Sorry Count: 0</div>
+<div id=toast></div>
+<button id=yes>Yes 💕</button><button id=no>No 🌸</button>
+</div>
+<script>
+const qs=["🥺 Pommi ipolu Chood aa?","💗 Ennodu pinakkam aano?","🥹 Oru smile tharumo?","🧸 Oru hug kittumo?","🌸 Ente explanation kelkkumo?","💝 Please forgive me?","❤️ Last chance?"];
+let i=0,s=0;
+for(let k=0;k<40;k++){let e=document.createElement('span');e.textContent=['💖','🌸','✨','🩷'][k%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*8+'s';document.querySelector('.bg').appendChild(e);}
+yes.onclick=()=>{
+s+=100;c.textContent="❤️ Heartfelt Sorry Count: "+s;
+toast.textContent="✨ +100 heartfelt sorries added!";
+i=(i+1)%qs.length;q.textContent=qs[i];
+let sc=1+i*.2;no.style.transform="scale("+sc+")";
+burst();
+if(s>=700){setTimeout(()=>{document.body.innerHTML='<div style="display:flex;height:100vh;align-items:center;justify-content:center;font-family:system-ui;background:linear-gradient(135deg,#ffd6e8,#fff)"><div style="background:white;padding:30px;border-radius:20px;text-align:center"><h1>🎉 Thank You 💖</h1><h2>🥹 I am truly sorry.</h2><p>Every click added another 100 heartfelt sorries. I hope this made you smile. 🌸</p></div></div>'},500);}
+}
+no.onclick=()=>{toast.textContent="🧸 Ayyoo... think once more! 💕";no.style.position='relative';no.style.left=(Math.random()*180-90)+'px';no.style.top=(Math.random()*80-40)+'px';}
+function burst(){for(let j=0;j<15;j++){let h=document.createElement('div');h.textContent='💖';h.style.position='fixed';h.style.left='50vw';h.style.top='50vh';h.style.transition='1s';document.body.appendChild(h);setTimeout(()=>{h.style.transform=`translate(${(Math.random()-0.5)*400}px,${(Math.random()-0.5)*400}px)`;h.style.opacity=0;},10);setTimeout(()=>h.remove(),1200);}}
+</script></body></html>
